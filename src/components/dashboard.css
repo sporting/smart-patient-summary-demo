@@ -1,0 +1,457 @@
+/* 病患摘要看板與啟動頁元件樣式（嚴格沿用 src/theme/theme.css 設計 Token） */
+
+.main-content {
+  flex: 1;
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.topbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding-block: var(--space-4);
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.app-subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* 啟動頁雙欄配置 */
+.launch-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.launch-col-main {
+  grid-column: span 7;
+}
+
+.launch-col-side {
+  grid-column: span 5;
+}
+
+.section-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.section-desc {
+  margin: 0 0 var(--space-4);
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+
+/* 表單控制項 */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.form-input-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-primary-border);
+}
+
+.btn-toggle-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* 狀態提示卡（錯誤 / 未授權 / 載入中） */
+.alert-card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.alert-error {
+  background-color: var(--color-high-bg);
+  border-color: var(--color-high-border);
+  color: var(--color-high-text);
+}
+
+.alert-warning {
+  background-color: var(--color-low-bg);
+  border-color: var(--color-low-border);
+  color: var(--color-low-text);
+}
+
+.alert-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.alert-message {
+  margin: 0 0 var(--space-4);
+  font-size: 0.9375rem;
+  word-break: break-word;
+}
+
+/* 病患標題摘要卡 */
+.patient-header-card {
+  border-left: 4px solid var(--color-primary);
+}
+
+.patient-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.patient-name {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.patient-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.patient-meta-item {
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.patient-meta-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.patient-meta-value {
+  margin: var(--space-1) 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+/* 摘要統計格線 */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.kpi-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+.kpi-card-alert {
+  background-color: var(--color-high-bg);
+  border-color: var(--color-high-border);
+}
+
+.kpi-label {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  margin-top: var(--space-1);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.kpi-card-alert .kpi-value {
+  color: var(--color-high-text);
+}
+
+/* 看板區塊佈局 */
+.col-span-12 {
+  grid-column: span 12;
+}
+
+.col-span-6 {
+  grid-column: span 6;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.filter-count {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* 檢驗數值表格 */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.lab-table th,
+.lab-table td {
+  text-align: left;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: middle;
+}
+
+.lab-table th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-muted);
+}
+
+.lab-row-high {
+  background-color: var(--color-high-bg);
+}
+
+.lab-row-low {
+  background-color: var(--color-low-bg);
+}
+
+.lab-value-cell {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* 用藥與診斷列表 */
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.resource-item {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-muted);
+}
+
+.resource-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.resource-item-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.resource-item-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.empty-state {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+}
+
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: var(--color-surface-muted);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+}
+
+/* 響應式斷點：平板與手機（確保 390x844 無水平溢位） */
+@media (max-width: 960px) {
+  .launch-col-main,
+  .launch-col-side,
+  .col-span-6 {
+    grid-column: span 12;
+  }
+
+  .patient-meta-grid,
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .launch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-span-12,
+  .col-span-6,
+  .launch-col-main,
+  .launch-col-side {
+    grid-column: auto;
+  }
+
+  .patient-meta-grid,
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  /* 手機版將表格轉換為堆疊卡片，避免水平捲軸 */
+  .lab-table thead {
+    display: none;
+  }
+
+  .lab-table,
+  .lab-table tbody,
+  .lab-table tr,
+  .lab-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .lab-table tr {
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .lab-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-bottom: none;
+    text-align: right;
+  }
+
+  .lab-table td::before {
+    content: attr(data-label);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+}

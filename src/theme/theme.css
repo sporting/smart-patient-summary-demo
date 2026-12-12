@@ -1,0 +1,334 @@
+/**
+ * 臨床中性 WCAG AA 主題樣式與 CSS 自訂變數
+ * - 色彩對比符合 WCAG 2.1 AA 標準（一般文字 >= 4.5:1）
+ * - 採用系統內建字型，零外部 CDN 字型相依
+ * - 支援響應式版面配置與高對比異常檢驗徽章
+ */
+
+:root {
+  /* 中性 Slate 背景與文字層級 */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+
+  /* 臨床 Teal 主色系（於白底對比 >= 5.4:1） */
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-text: #115e59;
+  --color-primary-soft: #f0fdfa;
+  --color-primary-border: #99f6e4;
+
+  /* 異常偏高 Crimson High（WCAG AA） */
+  --color-high-bg: #fef2f2;
+  --color-high-border: #fecaca;
+  --color-high-text: #991b1b;
+  --color-high-accent: #be123c;
+  --color-high-badge-bg: #be123c;
+  --color-high-badge-text: #ffffff;
+
+  /* 異常偏低 Amber Low（WCAG AA） */
+  --color-low-bg: #fffbeb;
+  --color-low-border: #fde68a;
+  --color-low-text: #92400e;
+  --color-low-accent: #b45309;
+  --color-low-badge-bg: #b45309;
+  --color-low-badge-text: #ffffff;
+
+  /* 正常與未知狀態語意色 */
+  --color-normal-bg: #f0fdfa;
+  --color-normal-border: #99f6e4;
+  --color-normal-text: #115e59;
+  --color-unknown-bg: #f1f5f9;
+  --color-unknown-border: #cbd5e1;
+  --color-unknown-text: #334155;
+
+  /* 合成資料免責聲明橫幅 */
+  --color-banner-bg: #fef3c7;
+  --color-banner-border: #d97706;
+  --color-banner-text: #78350f;
+
+  /* 系統字型堆疊（無外部 CDN 字型） */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* 間距、圓角、陰影與焦點環 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.35);
+  --container-max-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+/* 無障礙鍵盤焦點指示 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+/* 響應式容器與看板格線 */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+
+.disclaimer-banner {
+  background-color: var(--color-banner-bg);
+  border-bottom: 2px solid var(--color-banner-border);
+  color: var(--color-banner-text);
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* 檢驗異常旗標徽章（WCAG AA 高對比） */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.badge-high {
+  background-color: var(--color-high-badge-bg);
+  color: var(--color-high-badge-text);
+  border-color: var(--color-high-accent);
+}
+
+.badge-low {
+  background-color: var(--color-low-badge-bg);
+  color: var(--color-low-badge-text);
+  border-color: var(--color-low-accent);
+}
+
+.badge-normal {
+  background-color: var(--color-normal-bg);
+  color: var(--color-normal-text);
+  border-color: var(--color-normal-border);
+}
+
+.badge-unknown {
+  background-color: var(--color-unknown-bg);
+  color: var(--color-unknown-text);
+  border-color: var(--color-unknown-border);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 響應式斷點（平板與手機） */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-3);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ===== Opusverta UI Style Packs (Live Switchable Presets) ===== */
+:root[data-ui-style="style-warm-hospitality"] {
+  --color-bg: #fffdfb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f5f2;
+  --color-border: #e5e1dc;
+  --color-border-subtle: #efebe6;
+  --color-text-primary: #222222;
+  --color-text-secondary: #484848;
+  --color-text-muted: #595959;
+  --color-primary: #d92b4b;
+  --color-primary-hover: #b81f3b;
+  --color-primary-text: #b81f3b;
+  --color-primary-soft: #fff1f3;
+  --color-primary-border: #fecdd6;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+}
+
+:root[data-ui-style="style-bold-monochrome"] {
+  --color-bg: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eeeeee;
+  --color-border: #cccccc;
+  --color-border-subtle: #e2e2e2;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1f1f1f;
+  --color-text-muted: #4a4a4a;
+  --color-primary: #000000;
+  --color-primary-hover: #262626;
+  --color-primary-text: #000000;
+  --color-primary-soft: #f0f0f0;
+  --color-primary-border: #bdbdbd;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+
+:root[data-ui-style="style-clean-material"] {
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef3fd;
+  --color-border: #dadce0;
+  --color-border-subtle: #e8eaed;
+  --color-text-primary: #202124;
+  --color-text-secondary: #3c4043;
+  --color-text-muted: #5f6368;
+  --color-primary: #1a73e8;
+  --color-primary-hover: #1557b0;
+  --color-primary-text: #1557b0;
+  --color-primary-soft: #e8f0fe;
+  --color-primary-border: #aecbfa;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+:root[data-ui-style="style-social-blue"] {
+  --color-bg: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e7f3ff;
+  --color-border: #ced0d4;
+  --color-border-subtle: #e4e6eb;
+  --color-text-primary: #1c1e21;
+  --color-text-secondary: #385898;
+  --color-text-muted: #606770;
+  --color-primary: #1877f2;
+  --color-primary-hover: #145dbf;
+  --color-primary-text: #145dbf;
+  --color-primary-soft: #e7f3ff;
+  --color-primary-border: #b3d4ff;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+:root[data-ui-style="style-vibrant-editorial"] {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fdf2f8;
+  --color-border: #dbdbdb;
+  --color-border-subtle: #efefef;
+  --color-text-primary: #121212;
+  --color-text-secondary: #363636;
+  --color-text-muted: #555555;
+  --color-primary: #c1256a;
+  --color-primary-hover: #9e1b55;
+  --color-primary-text: #9e1b55;
+  --color-primary-soft: #fdf2f8;
+  --color-primary-border: #f5b8d5;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
