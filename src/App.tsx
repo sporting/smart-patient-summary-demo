@@ -137,7 +137,10 @@ function getCallbackRedirectUri(): string {
     window.location.origin && window.location.origin !== 'null'
       ? window.location.origin
       : 'http://localhost:5173';
-  return new URL('/callback', origin).toString();
+  // Respect the deployment base path (e.g. GitHub Pages project subpath);
+  // BASE_URL is '/' in dev and '/<repo>/' in the Pages build.
+  const base = import.meta.env.BASE_URL || '/';
+  return new URL(`${base}callback`, origin).toString();
 }
 
 export function App({ fetchFn, onNavigate }: AppProps) {
